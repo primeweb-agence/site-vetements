@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élégance Parisienne | Boutique de vêtements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3FA0;
+            --secondary: #FF6B8B;
+            --accent: #00C9B7;
+            --light: #F9F7FE;
+            --dark: #2D2A32;
+            --gray: #6C757D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .text-light { color: var(--light); }
+        .bg-light { background-color: var(--light); }
+        .text-dark { color: var(--dark); }
+        .bg-dark { background-color: var(--dark); }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 95, 191, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e55a78;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 139, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(139, 95, 191, 0.1) 0%, rgba(249, 247, 254, 0.7) 100%);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .swiper-pagination-bullet-active {
+            background-color: var(--primary) !important;
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="text-dark">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="brand text-2xl font-bold text-primary">Élégance<span class="text-secondary">Parisienne</span></a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="nav-link text-gray-700 hover:text-primary font-medium">Accueil</a>
+                    <a href="collections.html" class="nav-link text-gray-700 hover:text-primary font-medium">Collections</a>
+                    <a href="#nouveautes" class="nav-link text-gray-700 hover:text-primary font-medium">Nouveautés</a>
+                    <a href="#apropos" class="nav-link text-gray-700 hover:text-primary font-medium">À propos</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium">Contact</a>
+                    <a href="FAQ.html" class="nav-link text-gray-700 hover:text-primary font-medium">FAQ</a>
+                </nav>
+                
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden mt-4">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="#accueil" class="text-gray-700 hover:text-primary font-medium py-2">Accueil</a>
+                    <a href="collections.html" class="text-gray-700 hover:text-primary font-medium py-2">Collections</a>
+                    <a href="#nouveautes" class="text-gray-700 hover:text-primary font-medium py-2">Nouveautés</a>
+                    <a href="#apropos" class="text-gray-700 hover:text-primary font-medium py-2">À propos</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary font-medium py-2">Contact</a>
+                    <a href="FAQ.html" class="text-gray-700 hover:text-primary font-medium py-2">FAQ</a>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-bg py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">L'élégance à la <span class="text-primary">parisienne</span></h1>
+                    <p class="text-lg text-gray-600 mb-8">Découvrez notre collection exclusive de vêtements où style et confort se rencontrent. Des pièces uniques pensées pour sublimer votre quotidien.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#collections" class="btn-primary px-8 py-3 rounded-full font-medium">Découvrir la collection</a>
+                        <a href="#nouveautes" class="border border-primary text-primary px-8 py-3 rounded-full font-medium hover:bg-primary hover:text-white transition-colors">Voir les nouveautés</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-in">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-primary to-secondary w-80 h-80 rounded-full mx-auto opacity-20"></div>
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Collection Élégance Parisienne" 
+                             class="absolute top-0 w-full h-80 object-cover rounded-3xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Nos Collections</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explorez nos différentes collections conçues pour s'adapter à tous vos moments de vie.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Collection Femme -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Collection Femme" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-2xl font-bold">Femme</h3>
+                            <p class="text-sm">Élégance et féminité</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Des pièces raffinées qui mettent en valeur la silhouette féminine avec élégance et confort.</p>
+                        <a href="collection-femme.html" class="text-primary font-medium hover:text-primary-dark flex items-center">
+                            Voir la collection <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Collection Homme -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" 
+                             alt="Collection Homme" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-2xl font-bold">Homme</h3>
+                            <p class="text-sm">Style et modernité</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Des vêtements contemporains qui allient confort, qualité et design pour l'homme moderne.</p>
+                        <a href="collection-homme.html" class="text-primary font-medium hover:text-primary-dark flex items-center">
+                            Voir la collection <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Collection Enfant -->
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP._7TIkhZFycHhApBI6fwSGQHaHa?w=192&h=192&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Collection Enfant" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-2xl font-bold">Enfant</h3>
+                            <p class="text-sm">Confort et douceur</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Des vêtements doux, colorés et pratiques pour les plus petits, conçus pour leur bien-être.</p>
+                        <a href="collection-enfant.html" class="text-primary font-medium hover:text-primary-dark flex items-center">
+                            Voir la collection <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nouveautés Section -->
+    <section id="nouveautes" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Nouveautés</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez nos dernières arrivées, des pièces uniques qui compléteront parfaitement votre garde-robe.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Produit 1 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Robe d'été fleurie" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-secondary text-white text-xs font-bold px-3 py-1 rounded-full">Nouveau</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Robe d'été fleurie</h3>
+                        <p class="text-gray-600 text-sm mb-2">Légère et fluide, parfaite pour les beaux jours</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">89€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 2 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Ensemble décontracté" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Ensemble décontracté</h3>
+                        <p class="text-gray-600 text-sm mb-2">Confortable et stylé pour un look urbain</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">129€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 3 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" 
+                             alt="Veste en lin" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">Tendance</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Veste en lin élégante</h3>
+                        <p class="text-gray-600 text-sm mb-2">Parfaite pour une touche d'élégance décontractée</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">149€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 4 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" 
+                             alt="Pull en cachemire" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Pull en cachemire</h3>
+                        <p class="text-gray-600 text-sm mb-2">Douceur et chaleur pour l'automne</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">159€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- <div class="text-center mt-12 fade-in">
+                <a href="#collections" class="btn-secondary px-8 py-3 rounded-full font-medium inline-flex items-center">
+                    Voir toutes les nouveautés <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- À propos Section -->
+    <section id="apropos" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 fade-in">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Boutique Élégance Parisienne" 
+                         class="rounded-3xl shadow-2xl w-full">
+                </div>
+                <div class="lg:w-1/2 lg:pl-12 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Notre Histoire</h2>
+                    <p class="text-gray-600 mb-6">Fondée en 2010, Élégance Parisienne est née de la passion pour la mode et le style intemporel. Notre boutique incarne l'esprit parisien : chic, raffiné et accessible.</p>
+                    <p class="text-gray-600 mb-6">Nous sélectionnons avec soin chaque pièce de notre collection, privilégiant des matériaux de qualité, un savoir-faire artisanal et des designs qui traversent les saisons.</p>
+                    <div class="grid grid-rows md:grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Développement durable</h4>
+                                <p class="text-gray-600 text-sm">Nous nous engageons pour une mode plus responsable.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-secondary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-hands"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Savoir-faire artisanal</h4>
+                                <p class="text-gray-600 text-sm">Nos pièces sont confectionnées avec soin et précision.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Nous Contacter</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Visitez notre boutique ou prenez rendez-vous pour une sélection personnalisée.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Formulaire de contact -->
+                <div class="lg:w-1/2 fade-in">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold mb-6">Envoyez-nous un message</h3>
+                        <form id="contactForm">
+                            <div class="mb-6">
+                                <label for="name" class="block text-gray-700 mb-2">Nom complet</label>
+                                <input type="text" id="name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="email" class="block text-gray-700 mb-2">Adresse email</label>
+                                <input type="email" id="email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 mb-2">Message</label>
+                                <textarea id="message" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full py-3 rounded-lg font-medium">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Informations de contact -->
+                <div class="lg:w-1/2 fade-in">
+                    <div class="bg-primary text-white rounded-2xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-8">Nos coordonnées</h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="bg-white/20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Notre boutique</h4>
+                                    <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-white/20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Horaires d'ouverture</h4>
+                                    <p>Lundi - Vendredi : 10h - 19h<br>Samedi : 10h - 20h<br>Dimanche : 11h - 18h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-white/20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Contact téléphonique</h4>
+                                    <p>+33 1 23 45 67 89<br>Lundi au Samedi, 9h-18h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-white/20 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Email</h4>
+                                    <p>contact@elegance-parisienne.fr<br>Réponse sous 24h</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Réseaux sociaux -->
+                        <div class="mt-12">
+                            <h4 class="font-bold text-lg mb-4">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full transition-colors">
+                                    <i class="fab fa-pinterest-p"></i>
+                                </a>
+                                <a href="#" class="bg-white/20 hover:bg-white/30 p-3 rounded-full transition-colors">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <a href="#" class="brand text-2xl font-bold text-white">Élégance<span class="text-secondary">Parisienne</span></a>
+                    <p class="text-gray-400 mt-2">L'élégance à la parisienne depuis 2010</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 text-center md:text-left">
+                    <div>
+                        <h4 class="font-bold mb-2">Navigation</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#accueil" class="hover:text-white transition-colors">Accueil</a></li>
+                            <li><a href="#collections" class="hover:text-white transition-colors">Collections</a></li>
+                            <li><a href="#nouveautes" class="hover:text-white transition-colors">Nouveautés</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Informations</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#apropos" class="hover:text-white transition-colors">À propos</a></li>
+                            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Mentions légales</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Services</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#" class="hover:text-white transition-colors">Guide des tailles</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Retours & Échanges</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Élégance Parisienne. Tous droits réservés. | Site créé avec passion</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && message) {
+                // In a real implementation, you would send this data to a server
+                alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+                contactForm.reset();
+            } else {
+                alert('Veuillez remplir tous les champs du formulaire.');
+            }
+        });
+        
+        // Product like buttons
+        document.querySelectorAll('.product-card button').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fas')) {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.classList.remove('bg-primary', 'text-white');
+                    this.classList.add('bg-light', 'text-primary');
+                } else {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.classList.remove('bg-light', 'text-primary');
+                    this.classList.add('bg-primary', 'text-white');
+                }
+            });
+        });
+        
+        // Initialize Swiper slider (if used in future)
+        // const swiper = new Swiper('.swiper-container', {
+        //     loop: true,
+        //     pagination: {
+        //         el: '.swiper-pagination',
+        //         clickable: true,
+        //     },
+        //     navigation: {
+        //         nextEl: '.swiper-button-next',
+        //         prevEl: '.swiper-button-prev',
+        //     },
+        // });
+    </script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élégance Parisienne | Collections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3FA0;
+            --secondary: #FF6B8B;
+            --accent: #00C9B7;
+            --light: #F9F7FE;
+            --dark: #2D2A32;
+            --gray: #6C757D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .text-light { color: var(--light); }
+        .bg-light { background-color: var(--light); }
+        .text-dark { color: var(--dark); }
+        .bg-dark { background-color: var(--dark); }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 95, 191, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        
+        .active-page {
+            color: var(--primary) !important;
+            font-weight: 600;
+        }
+        
+        .active-page::after {
+            width: 100% !important;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .new-badge {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .trending-badge {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .sale-badge {
+            background-color: #FFD166;
+            color: var(--dark);
+        }
+        
+        .category-active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="text-dark">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="brand text-2xl font-bold text-primary">Élégance<span class="text-secondary">Parisienne</span></a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium">Accueil</a>
+                    <a href="collections.html" class="nav-link text-primary font-medium active-page">Collections</a>
+                    <a href="index.html#nouveautes" class="nav-link text-gray-700 hover:text-primary font-medium">Nouveautés</a>
+                    <a href="index.html#apropos" class="nav-link text-gray-700 hover:text-primary font-medium">À propos</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-primary font-medium">Contact</a>
+                    <a href="FAQ.html" class="nav-link text-gray-700 hover:text-primary font-medium">FAQ</a>
+                </nav>
+                
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden mt-4">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2">Accueil</a>
+                    <a href="collections.html" class="text-primary font-medium py-2">Collections</a>
+                    <a href="index.html#nouveautes" class="text-gray-700 hover:text-primary font-medium py-2">Nouveautés</a>
+                    <a href="index.html#apropos" class="text-gray-700 hover:text-primary font-medium py-2">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-primary font-medium py-2">Contact</a>
+                    <a href="FAQ.html" class="text-gray-700 hover:text-primary font-medium py-2">FAQ</a>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Collections -->
+    <section class="bg-gradient-to-r from-primary/10 to-secondary/10 py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Nos Collections</h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Explorez notre univers mode à travers nos collections soigneusement sélectionnées.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Catégories -->
+    <section class="py-8 bg-light sticky top-20 z-40 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                <a href="#femme" class="category-link text-lg font-medium text-gray-700 hover:text-primary pb-2" data-category="femme">Femme</a>
+                <a href="#homme" class="category-link text-lg font-medium text-gray-700 hover:text-primary pb-2" data-category="homme">Homme</a>
+                <a href="#enfant" class="category-link text-lg font-medium text-gray-700 hover:text-primary pb-2" data-category="enfant">Enfant</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Femme -->
+    <section id="femme" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">Collection Femme</h2>
+                <p class="text-gray-600 max-w-3xl">Découvrez des pièces raffinées qui mettent en valeur la silhouette féminine avec élégance et confort. Des robes fluides aux ensembles élégants, trouvez le style qui vous ressemble.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produit 1 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Robe d'été fleurie" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge new-badge">Nouveau</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Robe d'été fleurie</h3>
+                        <p class="text-gray-600 text-sm mb-2">Légère et fluide, parfaite pour les beaux jours</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">89€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 2 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" 
+                             alt="Jupe midi en lin" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Jupe midi en lin</h3>
+                        <p class="text-gray-600 text-sm mb-2">Élégante et confortable pour toutes les occasions</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">65€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 3 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=764&q=80" 
+                             alt="Pull en cachemire" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge trending-badge">Tendance</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Pull en cachemire</h3>
+                        <p class="text-gray-600 text-sm mb-2">Douceur et chaleur pour l'automne</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">159€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 4 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Veste en cuir" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Veste en cuir</h3>
+                        <p class="text-gray-600 text-sm mb-2">Intemporelle et stylée</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">199€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <a href="collection-femme.html" class="text-primary font-medium hover:text-primary-dark inline-flex items-center">
+                    Voir tous les produits femme <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Homme -->
+    <section id="homme" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">Collection Homme</h2>
+                <p class="text-gray-600 max-w-3xl">Des vêtements contemporains qui allient confort, qualité et design pour l'homme moderne. Chemises élégantes, pantalons tendance et blazers sophistiqués.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produit 1 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=688&q=80" 
+                             alt="Chemise en coton" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge new-badge">Nouveau</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Chemise en coton</h3>
+                        <p class="text-gray-600 text-sm mb-2">Coupe moderne en coton égyptien</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">79€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 2 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Pantalon chino" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Pantalon chino</h3>
+                        <p class="text-gray-600 text-sm mb-2">Confortable et élégant pour le quotidien</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">89€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 3 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=736&q=80" 
+                             alt="Blazer en laine" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge trending-badge">Tendance</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Blazer en laine</h3>
+                        <p class="text-gray-600 text-sm mb-2">Parfait pour les occasions formelles</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">229€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 4 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1326&q=80" 
+                             alt="Jeans slim" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Jeans slim</h3>
+                        <p class="text-gray-600 text-sm mb-2">Coupe moderne et confortable</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">99€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <a href="collection-homme.html" class="text-primary font-medium hover:text-primary-dark inline-flex items-center">
+                    Voir tous les produits homme <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Enfant -->
+    <section id="enfant" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary">Collection Enfant</h2>
+                <p class="text-gray-600 max-w-3xl">Des vêtements doux, colorés et pratiques pour les plus petits, conçus pour leur bien-être. Des matières douces et des coupes confortables pour le plaisir des enfants.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produit 1 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP._7TIkhZFycHhApBI6fwSGQHaHa?w=192&h=192&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Ensemble bébé" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge new-badge">Nouveau</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Ensemble bébé</h3>
+                        <p class="text-gray-600 text-sm mb-2">Douceur et confort pour les tout-petits</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">45€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 2 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://m.media-amazon.com/images/I/91OojFD8MmL._AC_SL1500_.jpg" 
+                             alt="Robe fille" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Robe fille</h3>
+                        <p class="text-gray-600 text-sm mb-2">Colorée et amusante pour les petites filles</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">39€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 3 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.qqWL0Dy4KRDPyQ7aeSDebAHaJ4?w=208&h=277&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Polo garçon" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge trending-badge">Populaire</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Polo garçon</h3>
+                        <p class="text-gray-600 text-sm mb-2">Confortable et stylé pour les petits garçons</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">32€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 4 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.bUPGIZfhL9F7SPTxFtTUZgHaLH?w=125&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Pyjama doux" 
+                             class="w-full h-64 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Pyjama doux</h3>
+                        <p class="text-gray-600 text-sm mb-2">Pour des nuits douces et confortables</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">42€</span>
+                            <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <a href="collection-enfant.html" class="text-primary font-medium hover:text-primary-dark inline-flex items-center">
+                    Voir tous les produits enfant <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <a href="index.html" class="brand text-2xl font-bold text-white">Élégance<span class="text-secondary">Parisienne</span></a>
+                    <p class="text-gray-400 mt-2">L'élégance à la parisienne depuis 2010</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 text-center md:text-left">
+                    <div>
+                        <h4 class="font-bold mb-2">Navigation</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="index.html" class="hover:text-white transition-colors">Accueil</a></li>
+                            <li><a href="collections.html" class="hover:text-white transition-colors">Collections</a></li>
+                            <li><a href="index.html#nouveautes" class="hover:text-white transition-colors">Nouveautés</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Informations</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="index.html#apropos" class="hover:text-white transition-colors">À propos</a></li>
+                            <li><a href="index.html#contact" class="hover:text-white transition-colors">Contact</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Mentions légales</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Services</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#" class="hover:text-white transition-colors">Guide des tailles</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Retours & Échanges</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Élégance Parisienne. Tous droits réservés. | Site créé avec passion</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+        
+        // Product like buttons
+        document.querySelectorAll('.product-like').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fas')) {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.classList.remove('bg-primary', 'text-white');
+                    this.classList.add('bg-light', 'text-primary');
+                } else {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.classList.remove('bg-light', 'text-primary');
+                    this.classList.add('bg-primary', 'text-white');
+                }
+            });
+        });
+        
+        // Category navigation
+        const categoryLinks = document.querySelectorAll('.category-link');
+        const sections = document.querySelectorAll('section[id]');
+        
+        // Set active category based on URL hash
+        function setActiveCategory() {
+            const hash = window.location.hash.substring(1) || 'femme';
+            
+            categoryLinks.forEach(link => {
+                if (link.getAttribute('data-category') === hash) {
+                    link.classList.add('category-active');
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-primary');
+                } else {
+                    link.classList.remove('category-active');
+                    link.classList.add('text-gray-700');
+                    link.classList.remove('text-primary');
+                }
+            });
+            
+            // Scroll to section
+            const targetSection = document.getElementById(hash);
+            if (targetSection) {
+                window.scrollTo({
+                    top: targetSection.offsetTop - 140,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // Set initial active category
+        setActiveCategory();
+        
+        // Update active category on click
+        categoryLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-category');
+                window.location.hash = category;
+                setActiveCategory();
+            });
+        });
+        
+        // Update active category on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            categoryLinks.forEach(link => {
+                link.classList.remove('category-active');
+                link.classList.add('text-gray-700');
+                link.classList.remove('text-primary');
+                if (link.getAttribute('data-category') === current) {
+                    link.classList.add('category-active');
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-primary');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

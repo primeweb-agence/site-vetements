@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élégance Parisienne | Collection Enfant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3FA0;
+            --secondary: #FF6B8B;
+            --accent: #00C9B7;
+            --light: #F9F7FE;
+            --dark: #2D2A32;
+            --gray: #6C757D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .text-light { color: var(--light); }
+        .bg-light { background-color: var(--light); }
+        .text-dark { color: var(--dark); }
+        .bg-dark { background-color: var(--dark); }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 184, 148, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e84393;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(253, 121, 168, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        
+        .active-page {
+            color: var(--primary) !important;
+            font-weight: 600;
+        }
+        
+        .active-page::after {
+            width: 100% !important;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .new-badge {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .trending-badge {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .eco-badge {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .sale-badge {
+            background-color: var(--yellow);
+            color: var(--dark);
+        }
+        
+        .category-filter {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+        
+        .category-filter::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .category-filter::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .category-filter::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 20px;
+        }
+        
+        .size-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e5e7eb;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .size-btn:hover, .size-btn.active {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .color-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .color-btn:hover, .color-btn.active {
+            border-color: var(--dark);
+            transform: scale(1.1);
+        }
+        
+        .quick-view-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .quick-view-btn {
+            opacity: 1;
+            bottom: 30px;
+        }
+        
+        .age-card {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .age-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .material-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .age-bubble {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .hero-pattern {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.1) 0%, rgba(253, 121, 168, 0.1) 100%);
+        }
+        
+        .kid-friendly {
+            background: linear-gradient(135deg, #FFEAA7 0%, #FFD166 100%);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body class="text-dark">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="brand text-2xl font-bold text-primary">Élégance<span class="text-secondary">Parisienne</span></a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium">Accueil</a>
+                    <a href="collections.html" class="nav-link text-gray-700 hover:text-primary font-medium">Collections</a>
+                    <a href="index.html#nouveautes" class="nav-link text-gray-700 hover:text-primary font-medium">Nouveautés</a>
+                    <a href="index.html#apropos" class="nav-link text-gray-700 hover:text-primary font-medium">À propos</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-primary font-medium">Contact</a>
+                    <a href="FAQ.html" class="nav-link text-gray-700 hover:text-primary font-medium">FAQ</a>
+                </nav>
+                
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden mt-4">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2">Accueil</a>
+                    <a href="collections.html" class="text-gray-700 hover:text-primary font-medium py-2">Collections</a>
+                    <a href="index.html#nouveautes" class="text-gray-700 hover:text-primary font-medium py-2">Nouveautés</a>
+                    <a href="index.html#apropos" class="text-gray-700 hover:text-primary font-medium py-2">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-primary font-medium py-2">Contact</a>
+                    <a href="FAQ.html" class="text-gray-700 hover:text-primary font-medium py-2">FAQ</a>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Collection Enfant -->
+    <section class="hero-pattern py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-8 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Collection <span class="text-primary">Enfant</span></h1>
+                    <p class="text-lg text-gray-700 mb-6">Découvrez des vêtements doux, colorés et pratiques pour les plus petits, conçus pour leur bien-être et leur liberté de mouvement. Des matières douces et des coupes confortables pour le plaisir des enfants.</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span class="text-sm text-gray-700">Matériaux hypoallergéniques</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-2"></i>
+                            <span class="text-sm text-gray-700">Livraison offerte dès 60€</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-in">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1a40ed0ada?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Collection Enfant Élégance Parisienne" 
+                             class="rounded-3xl shadow-2xl w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sélection par âge -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Par Tranche d'Âge</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Trouvez les vêtements adaptés à chaque étape de croissance</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Bébé -->
+                <div class="age-card fade-in" style="background: linear-gradient(135deg, var(--primary) 0%, #FF5675 100%);">
+                    <div class="material-icon">
+                        <i class="fas fa-baby text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Bébé</h3>
+                    <p class="mb-6 opacity-90">Des vêtements ultra-doux pour les tout-petits de 0 à 24 mois.</p>
+                    <div class="age-bubble">0-24 mois</div>
+                </div>
+                
+                <!-- Fille -->
+                <div class="age-card fade-in" style="background: linear-gradient(135deg, var(--secondary) 0%, #FF7675 100%);">
+                    <div class="material-icon">
+                        <i class="fas fa-female text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Fille</h3>
+                    <p class="mb-6 opacity-90">Des tenues colorées et amusantes pour les petites filles de 2 à 12 ans.</p>
+                    <div class="age-bubble">2-12 ans</div>
+                </div>
+                
+                <!-- Garçon -->
+                <div class="age-card fade-in" style="background: linear-gradient(135deg, var(--primary) 0%, #55EFC4 100%);">
+                    <div class="material-icon">
+                        <i class="fas fa-male text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Garçon</h3>
+                    <p class="mb-6 opacity-90">Des vêtements pratiques et résistants pour les petits garçons de 2 à 12 ans.</p>
+                    <div class="age-bubble">2-12 ans</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres Catégories Enfant -->
+    <section class="py-6 bg-light sticky top-20 z-40 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex overflow-x-auto category-filter space-x-6 pb-2">
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="all">
+                    Tous les produits
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="bebe">
+                    Bébé 0-24 mois
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="fille">
+                    Fille 2-12 ans
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="garcon">
+                    Garçon 2-12 ans
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="vetements">
+                    Vêtements
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="chaussures">
+                    Chaussures
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="accessoires">
+                    Accessoires
+                </button>
+                <button class="filter-btn whitespace-nowrap px-4 py-2 rounded-lg font-medium bg-white" data-category="ecologique">
+                    Écologique
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produits Collection Enfant -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <!-- Info Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 fade-in">
+                <div>
+                    <p class="text-gray-600">Affichage de <span class="font-bold text-primary" id="productCount">12</span> produits</p>
+                </div>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <span class="text-gray-600">Trier par :</span>
+                    <select class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-primary">
+                        <option>Âge croissant</option>
+                        <option>Prix croissant</option>
+                        <option>Prix décroissant</option>
+                        <option>Plus populaires</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Grille de produits -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Produit 1 - Ensemble bébé -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="bebe">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.bUPGIZfhL9F7SPTxFtTUZgHaLH?w=125&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Ensemble bébé coton bio" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge new-badge">Nouveau</div>
+                        <button class="quick-view-btn btn-primary px-6 py-2 rounded-full font-medium">
+                            Voir rapidement
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 0-6 mois</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Ensemble bébé coton bio</h3>
+                        <p class="text-gray-600 text-sm mb-2">Body + pantalon ultra-doux, idéal pour la peau délicate</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(47 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-primary font-bold text-lg">32€</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">38€</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 2 - Robe fille -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="fille">
+                    <div class="relative overflow-hidden">
+                        <img src="https://m.media-amazon.com/images/I/91OojFD8MmL._AC_SL1500_.jpg" 
+                             alt="Robe fille imprimée fleurs" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge trending-badge">Populaire</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 4-6 ans</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Robe imprimée fleurs</h3>
+                        <p class="text-gray-600 text-sm mb-2">Légère et colorée, parfaite pour jouer et s'amuser</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(52 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">28€</span>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 3 - Polo garçon -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="garcon">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.qqWL0Dy4KRDPyQ7aeSDebAHaJ4?w=208&h=277&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Polo garçon rayé" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge new-badge">Nouveau</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 6-8 ans</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Polo garçon rayé</h3>
+                        <p class="text-gray-600 text-sm mb-2">Confortable et stylé pour l'école et le jeu</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(38 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">24€</span>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 4 - Pyjama -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="ecologique">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.bUPGIZfhL9F7SPTxFtTUZgHaLH?w=125&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Pyjama coton bio" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge eco-badge">Bio</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 2-4 ans</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Pyjama coton bio</h3>
+                        <p class="text-gray-600 text-sm mb-2">Pour des nuits douces et confortables</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(63 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">35€</span>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 5 - Manteau -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="fille">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.5l9-qomV4GMcSqiq49o6bQHaHa?w=199&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Manteau fille imperméable" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge sale-badge">-30%</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 8-10 ans</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Manteau imperméable</h3>
+                        <p class="text-gray-600 text-sm mb-2">Coloré et pratique pour les jours de pluie</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(29 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-primary font-bold text-lg">42€</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">60€</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 6 - Jeans garçon -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="garcon">
+                    <div class="relative overflow-hidden">
+                        <img src="data:image/webp;base64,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" 
+                             alt="Jeans garçon élastiqué" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge trending-badge">Tendance</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 10-12 ans</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Jeans élastiqué garçon</h3>
+                        <p class="text-gray-600 text-sm mb-2">Confortable et résistant pour le jeu et l'école</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(41 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">38€</span>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 7 - Ensemble bébé 2 -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="bebe">
+                    <div class="relative overflow-hidden">
+                        <img src="https://th.bing.com/th/id/OIP.IG5XhJ-kBkgP1XTbY-0T0gHaJ4?w=186&h=248&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" 
+                             alt="Gigoteuse bébé douce" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="product-badge new-badge">Nouveau</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 12-18 mois</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Gigoteuse douce</h3>
+                        <p class="text-gray-600 text-sm mb-2">Ultra-douce pour un sommeil paisible</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(24 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">29€</span>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produit 8 - Chaussures -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-md fade-in" data-category="chaussures">
+                    <div class="relative overflow-hidden">
+                        <img src="data:image/webp;base64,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" 
+                             alt="Baskets enfants colorées" 
+                             class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <div class="kid-friendly">
+                            <span class="text-sm font-medium">Âge : 4-6 ans</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 mt-2">Baskets colorées</h3>
+                        <p class="text-gray-600 text-sm mb-2">Confortables et amusantes pour courir et jouer</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">(56 avis)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">45€</span>
+                            <div class="flex space-x-2">
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-like">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="bg-light text-primary hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors product-cart">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12 fade-in">
+                <nav class="flex items-center space-x-2">
+                    <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-light text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white">1</button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-light text-gray-700 hover:bg-primary hover:text-white transition-colors">2</button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-light text-gray-700 hover:bg-primary hover:text-white transition-colors">3</button>
+                    <span class="px-2">...</span>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-light text-gray-700 hover:bg-primary hover:text-white transition-colors">6</button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-light text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Matières et Soins -->
+    <section class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Matières & Soins</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Des vêtements conçus pour le confort et le bien-être des enfants</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-leaf text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Coton biologique</h3>
+                    <p class="text-gray-600 mb-4">Nos vêtements en coton bio sont doux, hypoallergéniques et respectueux de la peau délicate des enfants.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>Sans produits chimiques</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>Production éthique</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>Respect de l'environnement</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-hand-holding-heart text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Confort optimal</h3>
+                    <p class="text-gray-600 mb-4">Nos coupes sont pensées pour la liberté de mouvement et le confort tout au long de la journée.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Coutures plates et douces</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Élastiques non serrants</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Étiquettes imprimées</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg fade-in">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-tint text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Entretien facile</h3>
+                    <p class="text-gray-600 mb-4">Des vêtements pratiques qui résistent aux multiples lavages tout en conservant leur qualité.</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>Lavage machine à 30°</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>Couleurs qui ne déteignent pas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>Séchage rapide</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Taille Enfant -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Guide des Tailles Enfant</h2>
+                    <p class="text-gray-600 mb-8">Mesurer correctement votre enfant est essentiel pour trouver la taille idéale. Suivez notre guide simple et précis.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Comment mesurer ?</h4>
+                                <p class="text-gray-600">Utilisez un mètre ruban souple. Mesurez la taille, le tour de poitrine et la longueur des jambes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-secondary text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-ruler-combined"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Âge ou taille ?</h4>
+                                <p class="text-gray-600">Nous indiquons à la fois l'âge recommandé et les mesures précises pour plus de fiabilité.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-accent text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Échanges simplifiés</h4>
+                                <p class="text-gray-600">Si la taille ne convient pas, échangez gratuitement l'article sous 30 jours.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <a href="#" class="btn-secondary px-8 py-3 rounded-lg font-medium inline-flex items-center">
+                            <i class="fas fa-file-pdf mr-2"></i> Télécharger le guide complet
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 fade-in">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold mb-6">Tableau des tailles enfants</h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="pb-3 font-bold">Âge</th>
+                                        <th class="pb-3 font-bold">Taille FR</th>
+                                        <th class="pb-3 font-bold">Taille (cm)</th>
+                                        <th class="pb-3 font-bold">Tour poitrine (cm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="py-3 font-medium">6-12 mois</td>
+                                        <td class="py-3">12 mois</td>
+                                        <td class="py-3">74-80</td>
+                                        <td class="py-3">48-50</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-3 font-medium">1-2 ans</td>
+                                        <td class="py-3">2 ans</td>
+                                        <td class="py-3">86-92</td>
+                                        <td class="py-3">52-54</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-3 font-medium">3-4 ans</td>
+                                        <td class="py-3">4 ans</td>
+                                        <td class="py-3">98-104</td>
+                                        <td class="py-3">56-58</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-3 font-medium">5-6 ans</td>
+                                        <td class="py-3">6 ans</td>
+                                        <td class="py-3">110-116</td>
+                                        <td class="py-3">60-62</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-medium">7-8 ans</td>
+                                        <td class="py-3">8 ans</td>
+                                        <td class="py-3">122-128</td>
+                                        <td class="py-3">64-66</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-primary/10 rounded-lg">
+                            <p class="text-sm text-gray-700">
+                                <span class="font-bold">Conseil :</span> Pour les enfants en pleine croissance, nous recommandons de prendre une taille au-dessus.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cadeaux et Kits -->
+    <section class="py-16 bg-gradient-to-r from-accent/10 to-purple/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Idées Cadeaux</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Des ensembles prêts à offrir pour toutes les occasions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="flex items-center justify-center h-48 bg-gradient-to-r from-primary to-accent">
+                      <img src="data:image/webp;base64,UklGRpQXAABXRUJQVlA4IIgXAABQZQCdASrnAOoAPp1EnEolo6KhqlfKuLATiWVu3V64UkNOwJA32WPSbuBOdx84u+krTV5TYxK8S8PaV2ZOz3gFvg7RHCnwb/m9abPGf73kP/cP+X7B/l0eyj92v//7u/63nS3d3L08WPz1S7azY1ljp466M/ebYyT3LQhgRfe/o7l6eKyjlzY/1ZDM+3Ez8tAXAgBa8jyrcqdzJnkArESyK1t/BhmPl2fuEai2f+9hvI4miYl5PL9Z1dipRVX6Meueni/NwswE8DJZ2RGjjr/T+tgPGzInj7pIiHpnp1xLfitPjUZgfifSDImorE3pJ/PL/dSI+oipK32kDIBp1vS7r9T/RiqBk1/+1tY4OwxKjlFkwshWWhFIzJvAV8+IoksZj4pxAWk88pZwKT4v+PM2SGc+VQzpwhi7u555eMdI2PTtuY7K0XmIF7rtDLG6f67FGezn3KSLamTNzt2nNb+B7v2uxmrpA7jP43o6QkmjZb4kFTyIpoS37zSEAeLBxBROYGwVRs3c9hLE4F8X4shuEFwsF/7vp8zhiuclbL/0SMMbvfZzwiEMdav1/5i9CBdrYkN4PF3+R/4aC35+nVHXbfZKscjW0TV+mZKFV6wJWMR8ht2k5HPeiuc8A7Nn7XScjZX5X3dQ+30tJy7x8kKg3oJs3h8aeGHC/Ra7jqYhqdBKxWVaO/jptXcGWhrXUqrWyifuwNZHZGRAe+PGzP4KUy6aaQX9lFO3FJBFLTKqRv6oT2ttkcPYE9I/x6wpAARZ5xzCjB9z12elOuVbf+mbcEiIJBMoHMn1gbOEx34J0RgkLpjG5GlqNe98U/63MEPNTHthX+bnJwq0vitsRalwaTZbC49oj/KTQP4xX85M6IDz42NyfBnCE5dvxX5hVtnGD5ThrkI2dxs6KdbXZOTRSLX4XV6l7XU2+4jdUy6eDCgHhkuHiaONSFgOJ21RIwzfGmK7jlyBlAhk6NSPimdJ6XLU6ev8s0jkjEX+WKof8IvuWMCze0qbHu+tesH+sZx5fxAEMDYlAW7zHYtFtyLyW17yVWu6XcvTxmUMrBAIm5iuEj2xRKdEX3L08WPz1S7l4YAA/vshgAAADZ6EHWPl+7VS6Wi9m0ZkjG2zM4kwJEy992cIeiI2HRNZuFOpvGuW3rD2HfHmvS4O6EEtDa6+8LaaYsd9JqEbtpgV7rD+cJceCbvpixAgOw9+W1xFvUwipCzeFYfY8yuL87jVucXG8P5tzyLm/0ukHGHKRU+jW0vT+u5r6QLYuyt24C2+AJmXHU5o87xrzaX8ejFWfsqycYUoqd/9zLqJgkUv0JCwA9erjmuZ5HMK8LdzgcdO15a19r9olTNIYW5TDm4yvb+ZlqORMhy+sDvVU9bNUYAneMyCPljjBCiDiYtT37LimcpFPP7tlwkiD8q48i0cuik0Xev/dOyH6d9V/BeS0ivPb4J9CNqcz2eUVr8pmyAi2go/XiRFydc8PKHR+T2rBpIGymOA31PriNowWFnrIQD3DfsOUwWB+yGnecD82w1koMDgO7EV3rayFxXRa7/O1+MASaRnAMaAKPfpK4PO1xqswPxTAPpPX+xuBut7B6wNQrt/VxQ3R0qLghgH3jFAP1ofE+X6VJtoxBEs7U6vIvXyVloIGV9dqtCvL48yp0BXBOjnqUCuIzPsjLWT1i+7GVLhYF8Ul4JL5jOpTfjiIpcpR1Y1p3t7IRpTSnyTxiQvc5LlrDmcX0S3rEK3WYQ1BOCPZHL+Fcgl2ticA8i8hLC/FNuF7QRjKXvvjas9OoQYUIq9fuT1r2q90d9L2BtcK8seD/6rmByqAqlga8w5IMw12xg9u+DO96G/Vy4zvao5QPWnUnw0wXAJDbMW4d1auXdT6lIrkFyPSSGLyUUuF6G5z4goruT7cdQx68NSu9dEIXt7ZEfIXF4AvDN6qA6MG26G5fLDqEdXki+sG/W9xNodHgyl3PwajOswVJMX8txNn6a6NTUAtWCTB3UvfGgJ4XbbCvHjCUNRhO3tpzJT6TW5i7CqRROS3yk2paRNE6pg71Dgc50rLpn1DktqRZ5y2BZkp+Ih0rYeiLxzMGieuwAG+f+m8xAkOeUmi8Ul4b6sOwZbHyFmRa+tC7tV8qklGyL+P7fwz9SpYm4FGo8IYriiAN/lzYjBex29ic4kUkBA1z+th0/hjrJpVwLmoWvXLbM+7gk8FmZ6DQKTJ+pBu5qHsyEUnTu9EveGtGSp8VT9Bt3wyx/L4lMNGaMkIthVWuZT0BXuXEp+XhiArUlyYXF8jGemfzuxy+6nbPsEEEvDaVMQWQ4i2IoH/gXdS4C2M/EM0RPwL/8YrnsdW4kDMZes/gvr2+dgxhxPg2G5ocDmSTRv4zre54WzLEGhM1PEuM8PMwrCPypwnjtlaDS0yH+gg3hb3EYJHOiHybot2ECudQeJzHb2PPGv0N9pp3zsAo5ABrhaotNEb7sZmuMbolGbJKlvb0VD1LTrayQYM4YFWQcqG0ha/Yxf/G4ooDAYpsoP/R8M6Z7PJvUNS7OBVQ52vXm3Cz20CwV05XJJcqHcDtljt5enIdpJB0zcvQ7ZqdG2sitw4rZ1znDtx+Dav5n9c6ZhDjQlpBJvhc1BAm9vxTQD8mB4C8se2qKNhp9d090xPRM+ot1+VmEywxRcLws34IhbNQTiIW9rTak9OjuteNQatL4Rcp8PiWQ9X6NKtH5jc63l+BoiBAI3YeOcmcCCYBMV88HXp5ylF8LCKIUF0zH8V6OH+TTPaTYdNzuSSLZguE0iFmeHmaoZg47T4s8+86ZXY0Qm6SKM//L+NLIDNrrUxMN39kl1M7/kRg+7EHR/2ZuOXqb63rbMQ9psAbpakTUTEEzwk5ma5wPwxTg0uOFxrntpPlQ36j7s65QyM/sy+9kBft+2Mjrj6IZHB/fCcxWr/nvxkJ5beCpM2nL7vFvwffJmJek3IqScUNl+E+Yux0qEAkv+xvSEyfhLvM9A+wny5k7W/Cyrj43gnVdx5RQb0S1eyNumhU7Juoqu0VW+acjFmJ3nouFfeaiWCpwJI3iNmT6HPgG6LyOx1xDAw0ITP3l0wtQCEYcCy56qzH2yWsDLTwZ4zJAHRBnf3X+05HPpnZLH9J8cOigsS1011LO1mPs/L2XQ+LLp9QzHDmqviAtDmKofQebK3oKlPPJddM8F4wK2FudmYH1+VlgnEDCskz2G1diHJS+Ho6vBdb7Qd0Xosd3/GBXIJkEkOXD+o0OZPvV2rQBOobh5HkQFIlwcS1woqfp2tiKgoNotup7v/hpzYuPQQPxqHoAIpfeBTGUwA9rbdyrqxls34dRAz2DgQ6J+h/77Ntdn/BdDrbgkZqZb6zzAy2wlizlvuUvPxFG/5J87SmcCQRbLKDT1dGmaq+qfzl6YQJSuHdw5esSIyQFE0B00pPwo2Q1YPloLFEkcyp6w0JvL1kw0bRJEz2I2jmAqqzDwYNcWW8d1DiJoybvmeUWl1l+gLlq+fUO7pwbT5NWwEMHRMGn1EWRs5yMRX56qcZYDyHOM/ArBts2gD5gGxBcbQcC0t4yfENZZhxYxzh/IO5oRZgDa+MTSHmUuj3MqkQIs30llp+3QL0uU6qM7Hq3bRYwJXlbS1bG5p9kSwkAwkSMUzGyyj4huG1GPsXOjulfmKGXzUX6UC3R3zhq3wc3+wsCg7DY3VHVahAtft+4CMt9wPZE6WhJZhvMYNyAQZxJ2pcAqHR/9vGyZXkIcGlH4tMVvdLfjFn50VNKT62QxxxF1+dKI/AAplgyaz7lNMvjPF2ThsoXgOjK5UI3pvrkT3VxIZse8AAus/PBv5tEOXu/RxHjDIK/M1hyhTakQQFTT4crPiH5k6TmINE3aAirHj6zzjJlqyJhIrBuq3rKs+mNJcyhdsmNWRoIWoDAVDbqJPmuKlFuXfGD0YxriJtYmP4KvHT4ONOr2xMyUbf6Y3I5Pyuvy4zAVq6Iy1D05VtzWeAosEQ4mb7MCAHIC4OFlb4fQ3wl+4UUhon9g9O5dsf24AIq08wdwmRYQMOJ7auLjK4kBSlt0hj/AvrzaQXJ3HlKFohaw9ivhPkyK+d4Tbprrw4Wn5zu8jLUqyjyaszZmckw4JsPR200bRMZCSrLuCQKtEDagScGqyJnlofPwFBgJA9j4FBj3q0cWdYfhJSZWNmo3HEmsT0D/SYnHS0qM3nCWPito113sNGLQ3Hsk2ZlYPmI7SwMvJeK6elpVKhihYuPVGt2e/SqduviEM2dfcYXQlbzT49nwhDJbF6rGIqRcovT+QGY1ADTh+WWbqmDjnpId3IJfDJHe62Y1h7X7RlLDPIfMp9dlzh/V6vx2huTOxVpN060PL2qrifkHHIqaEWYzW8uVSYGs3EGUJqQvR+PBxFeicwDX0POL2ehrchobxlxHrzs+8jtxXdg7fndQdlShKSMjFGrq6sjhQ9N5jcNUlnnE9t1XuibKCQvHRLp3icmF8tTD1nNPUJL/8G6g7b1GSal2CTYXD6dnyxNm8v6WJ6feLaVOzIcdQblus6X/+Wa6uHIxXK3pHNg2p+PCge7ODNVqMfhNg16zuIvMoYJ1TNdft6SYi1iU7+YH+DyG4W3tbHtstys+VCibHIPhAE+cDCTjJduNVI80H32LcF7Zl4tg6ryR687xXeWtkZDZ7nuG2EbfVebgCBerInT1yW4epuKp6hjWReDAgWaSV5pAqz7fzVdshqXfnxqZBk2EGtQJMVoSaz7KG56aSoy73n4jE+RO7+vFnw4SGqFptq3T9YIPRc+eszwOo2CsKD0jdoZCfcY1WgmafnaeNIDt+BFTLNZwWoJImzWpROAUDnHDrnDfBNpZGt8fxOdVRnZc35AGk4MovPJxhNwAkUKfCbc1ybJ68cb/UakldWTAnPWMamuSzWSZB/1hM0LKQGItDMqw7Uo9FjsdWiYXw/ERyel2fYvX+AAYtMdNvtXo+66LmUmEtQE1lyB0HLx8Wk6U4Lw3IRRIBvjY/Y0rY+iLa7tmzxVl8Te9Sxcrcu4SO092J8QM4PHoz0HOhXv43MIes0Coe2ohNaykqQchZMsTPzGsRMMVTTHheugqoISXvmhJTyPvMBSbSsB35Ax7JkjP+dxRurCr91luUUGc0T0/bRwnYJCN7f5NiIZX3rignrTGGO9j5U9N0CgO6ueeKhMsUhIvSNriTkNGnZPJKauoa4AqhzsZFOj+foL3T/JdB/qiAzA1gNdFYRea5rrYloNnVk1BihqYtgJ5n/6VGePppLc517a82L1zEzsE4xrNIKh5kphQkdagZxp65ORSZXNhC181nlBmcQz0605lw4xMVhAgM4+TrJ8Lz4Tu5qLSRTehyZ79SKxlZgApTlOxAMFEEqMfkqTGlN52iwYaDSEpUpQB5nDpGs4fv10M9fjJIYLXg6DK7uP+sULfz8RMRkR/db3BkFSaZVR31F1OmpIbfwFsCj0DUmcwRmmYCF1K6bMrZvuK+qKs6ioLq+Fd10DEFSGJIpug4+JqyNUqnijp3x4HrUysIJuqAJS2h6kjKXswNybIw4+hFE5dUO7I3I2kWg/sEsnDapCykHbSJVvkWmaVzls4QXr2py/XhA2D1HQ9VWQTbIOHUd7wR6l4tJ4zs+0+L49C5TIhKN5bNJO0f1gNHJ2tzswUYuvlC55wcvwuHkEedRH9xl03hRKxSfbQYw8mOX6lS53FndXc8jPLVriVIQr5v463FPEjpo9rI9Nm5oktyBmsac8MljWZyaDc/GKyrch0YXd66T3K5GKc76Ew98tFXDmDsTtW7lkI3k6TrKpP1speQ/poKeax42BvcOOXQftqfEbnhy6mqb1wde1wi6nwHuetmTQLiPQTIzjqvcnIv5j4t3gOc2NZw1I13UKBBT9mylTJao7WUuNZx8shwxWB0uRmEpN/btWIOgeE4gNEuWwQKhFFH6VOULqtUP/R2wjy1V23TS95DAYENcL0zPK3QkdyfaboJoRnX6P2RaFlKrk07r8gNOrMQaVvjwk/sKOL7QVPJUwPzn9j3SAQD/fTqUbO0+TdDRKc2am5EjouWbrRJ0IoQkwengkHnVILwHGX4VYxMx/c9UgNDwh9J9JL6k5antMHvRuiCg8wnsGP+6OBSUINLvLQF9ISwBYMBTOfAtMmTLQpXUp1r3H//O/NXSxxzB27rmkoS8j6nvsFPLG0vGHvGYGrYK3EyJDZEBY/AIc9M/axMYzXcAp23DnYpN3ObLrm9SgY8TMKuwAX8v7YRdZJL37K3wLt4T8fhvS7sQKmimN4QdF5Fn8WEW8bq2hZ82hYll8qyhg/DNJBRhfVSai5wy85D/PL++ZGmrNT+hO43pgXwMnQFl/VCyCYwHceKKkGDLeGknXUFVNrv8F7NZNWVoriT1LVKUfAb0povfyyrL4MmxAGZkak/IN7bT+IvscTEfZYOA6DVrLNGmcP6mePWntPHdr4d322rz6TQAAVoRsJF2hFhiGphQB9sSyqzzkg32k8mxYbRmLjcaUoaPkI/+T+3efaYxSVusdknyLp9DEa+Enf5Cx3YTj9XnJZCzld1mlX+N8oC87XSxrL/6O6/xr4l80CgmwzA+VpgVmtftZMkqA27cpxkFb7WNacGMaMo1hX3NHKPw7lVtSMtzFOTTr4xCYNxzfytQ42fYRa8P43WpAFGAZD8cDXKlAoaxGMKTXbnUFaIG9ULifKws6Czu+mf97wkaK8rWNVtsqsgVuF5rxN8D3L3iLIUOP3QvSMDWQ6UQeq658lSoEQ85oFiLKD4FDF1fj1KBVwStVw7rGFfhVZWDhENEjW0w9PYX+ct5hi9hrVjm0GLwmLr7YUtKT+v5xsrE2wax1wIpZHN45ZaPoIXEm4NrvMDV97VXztb5Gftm0XzvH4phjWQ7F16sgJ7Hkmg2LhkZg9jEWjiwDNqcaFJAR5Qk4eSC2rlaAGvXQOg2qadIF8L+kkpNPBjw0svNtNJNQrVJgSPQB4QZnfGemjHr4KgwQOZjdBmdOdQteVKCIMkjP6g4v031MfTNYXdzbPuYD4MKIfWAWSPUErpAYJnECGMK+zmo4PoKUn1sZQTg9qjosoOvMkVtpuRl89Q5zUxtFd2DED0zhB4vJrt25kDizJzrRFjqUjisV6TnRG86C0E1WV9hhPSrOUlHB8X+PysTbIZt4+MfnSXl3sCL0JJgC54CQxnOwW7q8ZOSu4hDLamfoVAEyBAIXL1vlfmihj09G8+8FzdNvyh8Xc2sdj4HGN1lHvXmOs48riV5SBCX2Gjfxxe+6iPkJb3/dyJlBEu4yctm1GZNi5T7lxusorw2v2CB52zrx2XbZqy8VzvNWis1UDveJFALzOpf+BZ5kOe3wuxbjYDaPhDn+kq0LAWqBRDZOiYjZQicYOdcj6LgOSQSViwKUV9h34q4pgCcsv/02mRrm3bmvKBkGghJu/4wYFNMd1X4ljB0/r38blwmqIMu5zCbLFWocZDip5hZY+Zu5MEOPthLxeZ2vErA2qnLRtPkezxolYTjhKkGr8BSS73OuCcNaz+S6BCk5le5sXynSkzxJrz+UBMpnc2mAGqzbXJffM7CX98ugS+l6WmibcUCECgv2kd9NSUT94fALXqTd981wChNMapoCt84hoX/X2w1IUKt1bW+3phuvToWunAqy1lQMgca0j1FwB/w51QJ7EjrNNkKAzqss3eDCTNbxePJSgKRAJWtoG3Ihhrj9ggCbElWtmtzjc+Ar/n0eFDfE+aonjIw/yjnraAyT4LoGMlRTJFxujGPoau3SPjw+UJMzCZV8DJc+XMMvLflqvLkxFjLuFvEHoe+fmz0/469N5raabKDhgqc37u6t0JmgdRmjTh/+YyxsGIzZau1QvONQiiI7Sbj5GcmDo4m9vhsh4Nn7cMvJ0KiC7CM5PHy2Un6ji6A/KKQsT8RASQs5faG7D6M5Tse+6RL69a3cTSVPzFSU2KtJh8M0kfuRgg10SO3OJExmG2l5ugOUvAjm//aS+HzJPfogU9XvAIBgAABKjgQ9xL8AXAAjIAAAAAAA=" 
+                             alt="Baskets enfants colorées" 
+                             class="h-30 object-cover transition-transform duration-500 hover:scale-110">  
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Kit Naissance</h3>
+                        <p class="text-gray-600 mb-4">L'essentiel pour accueillir bébé : body, pyjama, gigoteuse et chaussettes.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">89€</span>
+                            <a href="#" class="text-secondary font-medium hover:text-secondary-dark inline-flex items-center">
+                                Découvrir <i class="fas fa-gift ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="flex items-center justify-center h-48 bg-gradient-to-r from-primary to-accent">
+                      <img src="https://th.bing.com/th/id/OIP.8wS7VXBUNksGocqzgBXcmwHaHa?w=148&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3""
+                             class="h-30 object-cover transition-transform duration-500 hover:scale-110">  
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Kit Rentrée</h3>
+                        <p class="text-gray-600 mb-4">Tout pour la rentrée : polo, pantalon, pull et cartable assorti.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">129€</span>
+                            <a href="#" class="text-secondary font-medium hover:text-secondary-dark inline-flex items-center">
+                                Découvrir <i class="fas fa-gift ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="flex items-center justify-center h-48 bg-gradient-to-r from-primary to-accent">
+                      <img src="data:image/webp;base64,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" 
+                             alt="Baskets enfants colorées" 
+                             class="h-30 object-cover transition-transform duration-500 hover:scale-110">  
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Kit Anniversaire</h3>
+                        <p class="text-gray-600 mb-4">Pour célébrer en style : tenue de fête, accessoires et petit cadeau surprise.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">75€</span>
+                            <a href="#" class="text-secondary font-medium hover:text-secondary-dark inline-flex items-center">
+                                Découvrir <i class="fas fa-gift ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <a href="index.html" class="brand text-2xl font-bold text-white">Élégance<span class="text-secondary">Parisienne</span></a>
+                    <p class="text-gray-400 mt-2">L'élégance à la parisienne depuis 2010</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 text-center md:text-left">
+                    <div>
+                        <h4 class="font-bold mb-2">Collections Enfant</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#" class="hover:text-white transition-colors">Bébé 0-24 mois</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Fille 2-12 ans</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Garçon 2-12 ans</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Idées cadeaux</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Services Enfants</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#" class="hover:text-white transition-colors">Guide des tailles</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Conseils matières</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Échanges rapides</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">FAQ Parents</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Boutique</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="index.html" class="hover:text-white transition-colors">Accueil</a></li>
+                            <li><a href="collections.html" class="hover:text-white transition-colors">Toutes les collections</a></li>
+                            <li><a href="collection-femme.html" class="hover:text-white transition-colors">Collection Femme</a></li>
+                            <li><a href="collection-homme.html" class="hover:text-white transition-colors">Collection Homme</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Élégance Parisienne. Tous droits réservés. | Site créé avec passion</p>
+                <p class="mt-2 text-sm">Nos vêtements enfants sont conformes aux normes de sécurité européennes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+        
+        // Product like buttons
+        document.querySelectorAll('.product-like').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fas')) {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.classList.remove('bg-primary', 'text-white');
+                    this.classList.add('bg-light', 'text-primary');
+                } else {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.classList.remove('bg-light', 'text-primary');
+                    this.classList.add('bg-primary', 'text-white');
+                }
+            });
+        });
+        
+        // Product cart buttons
+        document.querySelectorAll('.product-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                this.classList.remove('bg-light', 'text-primary');
+                this.classList.add('bg-accent', 'text-white');
+                const icon = this.querySelector('i');
+                icon.classList.remove('fa-shopping-bag');
+                icon.classList.add('fa-check');
+                
+                // Revert after 2 seconds
+                setTimeout(() => {
+                    this.classList.remove('bg-accent', 'text-white');
+                    this.classList.add('bg-light', 'text-primary');
+                    icon.classList.remove('fa-check');
+                    icon.classList.add('fa-shopping-bag');
+                }, 2000);
+            });
+        });
+        
+        // Category filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        const productCount = document.getElementById('productCount');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active', 'bg-primary', 'text-white'));
+                filterButtons.forEach(btn => btn.classList.add('bg-white', 'text-dark'));
+                
+                // Add active class to clicked button
+                this.classList.remove('bg-white', 'text-dark');
+                this.classList.add('active', 'bg-primary', 'text-white');
+                
+                const category = this.getAttribute('data-category');
+                
+                let visibleCount = 0;
+                
+                // Show/hide products based on category
+                productCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                        
+                        // Add fade-in animation
+                        card.classList.remove('visible');
+                        setTimeout(() => {
+                            card.classList.add('visible');
+                        }, 100);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Update product count
+                productCount.textContent = visibleCount;
+            });
+        });
+        
+        // Set first filter as active on page load
+        filterButtons[0].classList.remove('bg-white', 'text-dark');
+        filterButtons[0].classList.add('active', 'bg-primary', 'text-white');
+        
+        // Quick view functionality
+        document.querySelectorAll('.quick-view-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Get product details from parent card
+                const card = this.closest('.product-card');
+                const productName = card.querySelector('h3').textContent;
+                const productPrice = card.querySelector('.text-primary').textContent;
+                const productImage = card.querySelector('img').src;
+                const productAge = card.querySelector('.kid-friendly span').textContent;
+                
+                // Create modal
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                        <div class="flex flex-col lg:flex-row">
+                            <div class="lg:w-1/2 p-8">
+                                <div class="relative">
+                                    <img src="${productImage}" alt="${productName}" class="w-full h-auto rounded-xl">
+                                    <button class="absolute top-4 right-4 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center hover:bg-white close-modal">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 p-8">
+                                <h3 class="text-2xl font-bold mb-4">${productName}</h3>
+                                <div class="text-primary font-bold text-2xl mb-6">${productPrice}</div>
+                                <div class="kid-friendly mb-6">
+                                    <span class="text-sm font-medium">${productAge}</span>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h4 class="font-bold mb-3">Couleurs disponibles</h4>
+                                    <div class="flex space-x-4">
+                                        <div class="color-btn bg-pink-300 active"></div>
+                                        <div class="color-btn bg-blue-300"></div>
+                                        <div class="color-btn bg-green-300"></div>
+                                        <div class="color-btn bg-yellow-300"></div>
+                                        <div class="color-btn bg-purple-300"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <h4 class="font-bold mb-3">Tailles</h4>
+                                    <div class="flex space-x-3">
+                                        <button class="size-btn">1 an</button>
+                                        <button class="size-btn active">2 ans</button>
+                                        <button class="size-btn">3 ans</button>
+                                        <button class="size-btn">4 ans</button>
+                                        <button class="size-btn">5 ans</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex space-x-4 mb-8">
+                                    <button class="btn-primary flex-1 py-3 rounded-lg font-medium add-to-cart">
+                                        <i class="fas fa-shopping-bag mr-2"></i> Ajouter au panier
+                                    </button>
+                                    <button class="border border-primary text-primary flex-1 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors add-to-favorites">
+                                        <i class="fas fa-heart mr-2"></i> Ajouter aux favoris
+                                    </button>
+                                </div>
+                                
+                                <div class="border-t pt-6">
+                                    <h4 class="font-bold mb-3">Description</h4>
+                                    <p class="text-gray-600">Cette pièce est spécialement conçue pour les enfants. Fabriquée à partir de matériaux doux et hypoallergéniques, elle assure confort et liberté de mouvement pour le jeu et le quotidien. Lavable en machine à 30°.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Close modal when clicking close button or outside
+                const closeBtn = modal.querySelector('.close-modal');
+                closeBtn.addEventListener('click', () => {
+                    document.body.removeChild(modal);
+                });
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+                
+                // Color selection
+                modal.querySelectorAll('.color-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        modal.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // Size selection
+                modal.querySelectorAll('.size-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        modal.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // Add to cart button in modal
+                modal.querySelector('.add-to-cart').addEventListener('click', function() {
+                    this.classList.remove('btn-primary');
+                    this.classList.add('bg-accent', 'text-white');
+                    const icon = this.querySelector('i');
+                    icon.classList.remove('fa-shopping-bag');
+                    icon.classList.add('fa-check');
+                    this.innerHTML = '<i class="fas fa-check mr-2"></i> Ajouté !';
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(modal);
+                    }, 1500);
+                });
+                
+                // Add to favorites button in modal
+                modal.querySelector('.add-to-favorites').addEventListener('click', function() {
+                    this.classList.remove('border', 'border-primary', 'text-primary');
+                    this.classList.add('bg-secondary', 'text-white');
+                    const icon = this.querySelector('i');
+                    icon.classList.remove('fa-heart');
+                    icon.classList.add('fa-check');
+                    this.innerHTML = '<i class="fas fa-check mr-2"></i> Ajouté aux favoris !';
+                });
+            });
+        });
+        
+        // Prevent page reload on form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

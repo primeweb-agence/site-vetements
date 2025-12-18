@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élégance Parisienne | FAQ - Questions fréquentes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3FA0;
+            --secondary: #FF6B8B;
+            --accent: #00C9B7;
+            --light: #F9F7FE;
+            --dark: #2D2A32;
+            --gray: #6C757D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .text-light { color: var(--light); }
+        .bg-light { background-color: var(--light); }
+        .text-dark { color: var(--dark); }
+        .bg-dark { background-color: var(--dark); }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 95, 191, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        
+        .active-page {
+            color: var(--primary) !important;
+            font-weight: 600;
+        }
+        
+        .active-page::after {
+            width: 100% !important;
+        }
+        
+        .faq-category-btn {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .faq-category-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question {
+            padding: 20px 0;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .faq-question:hover {
+            color: var(--primary);
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .contact-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding-right: 50px;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .info-bubble {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="text-dark">
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="brand text-2xl font-bold text-primary">Élégance<span class="text-secondary">Parisienne</span></a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-medium">Accueil</a>
+                    <a href="collections.html" class="nav-link text-primary font-medium active-page">Collections</a>
+                    <a href="index.html#nouveautes" class="nav-link text-gray-700 hover:text-primary font-medium">Nouveautés</a>
+                    <a href="index.html#apropos" class="nav-link text-gray-700 hover:text-primary font-medium">À propos</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-primary font-medium">Contact</a>
+                    <a href="FAQ.html" class="nav-link text-gray-700 hover:text-primary font-medium">FAQ</a>
+                </nav>
+                
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden mt-4">
+                <div class="flex flex-col space-y-4 py-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium py-2">Accueil</a>
+                    <a href="collections.html" class="text-primary font-medium py-2">Collections</a>
+                    <a href="index.html#nouveautes" class="text-gray-700 hover:text-primary font-medium py-2">Nouveautés</a>
+                    <a href="index.html#apropos" class="text-gray-700 hover:text-primary font-medium py-2">À propos</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-primary font-medium py-2">Contact</a>
+                    <a href="FAQ.html" class="text-gray-700 hover:text-primary font-medium py-2">FAQ</a>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero FAQ -->
+    <section class="bg-gradient-to-r from-primary/10 to-accent/10 py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">FAQ - Questions fréquentes</h1>
+                <p class="text-lg text-gray-600 mb-8">Trouvez rapidement des réponses à vos questions sur nos produits, services et processus. Si vous ne trouvez pas ce que vous cherchez, n'hésitez pas à nous contacter.</p>
+                
+                
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="info-bubble">+10 questions</span>
+                    <span class="info-bubble bg-secondary">Mise à jour quotidienne</span>
+                    <span class="info-bubble bg-accent">Support 7j/7</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                    <div class="space-y-4">
+                        <!-- Question 1 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Quels sont les délais de livraison ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Les délais de livraison varient selon votre localisation :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check text-primary mt-1 mr-2"></i>
+                                            <span><strong>France métropolitaine :</strong> 2-4 jours ouvrés</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check text-primary mt-1 mr-2"></i>
+                                            <span><strong>Union Européenne :</strong> 5-7 jours ouvrés</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check text-primary mt-1 mr-2"></i>
+                                            <span><strong>International :</strong> 7-14 jours ouvrés</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Vous recevrez un email de confirmation avec un numéro de suivi dès l'expédition de votre commande.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 2 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">La livraison est-elle gratuite ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Oui, nous offrons la livraison gratuite dans les conditions suivantes :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-truck text-primary mt-1 mr-2"></i>
+                                            <span><strong>France :</strong> Livraison standard gratuite à partir de 100€ d'achat</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-euro-sign text-primary mt-1 mr-2"></i>
+                                            <span><strong>Union Européenne :</strong> Livraison gratuite à partir de 150€</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-rocket text-primary mt-1 mr-2"></i>
+                                            <span><strong>Livraison express :</strong> Disponible pour 9,90€ (24-48h)</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Les frais de port sont calculés automatiquement lors de votre commande.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 3 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Puis-je modifier ou annuler ma commande ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Vous pouvez modifier ou annuler votre commande sous certaines conditions :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-clock text-primary mt-1 mr-2"></i>
+                                            <span><strong>Dans l'heure :</strong> Annulation gratuite dans l'heure suivant la commande</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-edit text-primary mt-1 mr-2"></i>
+                                            <span><strong>Modifications :</strong> Contactez-nous dans les 2 heures pour modifier adresse/tailles</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-box text-primary mt-1 mr-2"></i>
+                                            <span><strong>Après expédition :</strong> Utilisez notre service de retour gratuit</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Pour toute modification, contactez notre service client à <a href="mailto:serviceclient@elegance-parisienne.fr" class="text-primary underline">serviceclient@elegance-parisienne.fr</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 4 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Comment suivre ma commande ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Plusieurs options pour suivre votre commande :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-envelope text-primary mt-1 mr-2"></i>
+                                            <span><strong>Email :</strong> Vous recevrez un email avec le lien de suivi</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-user text-primary mt-1 mr-2"></i>
+                                            <span><strong>Espace client :</strong> Connectez-vous à votre compte pour voir le statut</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-phone text-primary mt-1 mr-2"></i>
+                                            <span><strong>Téléphone :</strong> Appelez-nous au 01 23 45 67 89 avec votre numéro de commande</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Les informations de suivi sont généralement disponibles 24h après la confirmation de commande.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Question 1 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Quelle est votre politique de retour ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Nous acceptons les retours sous 30 jours suivant la réception :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-primary mt-1 mr-2"></i>
+                                            <span><strong>Articles neufs :</strong> Non portés, non lavés, avec étiquettes</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-primary mt-1 mr-2"></i>
+                                            <span><strong>Emballage d'origine :</strong> Dans son emballage original non endommagé</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-primary mt-1 mr-2"></i>
+                                            <span><strong>Accessoires :</strong> Retours acceptés sous 14 jours</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Les sous-vêtements, maillots de bain et articles soldés ne peuvent être retournés pour des raisons d'hygiène.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 2 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Comment effectuer un retour ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Processus simple en 3 étapes :</p>
+                                    <ol class="space-y-3 mb-4 list-decimal pl-5">
+                                        <li class="flex items-start">
+                                            <span class="font-bold mr-2">1.</span>
+                                            <span>Connectez-vous à votre espace client et sélectionnez "Demander un retour"</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="font-bold mr-2">2.</span>
+                                            <span>Imprimez l'étiquette de retour prépayée que nous vous envoyons</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="font-bold mr-2">3.</span>
+                                            <span>Déposez le colis dans un point relais ou bureau de poste</span>
+                                        </li>
+                                    </ol>
+                                    <div class="bg-primary/10 p-4 rounded-lg">
+                                        <p class="text-sm"><strong>Bon à savoir :</strong> Les retours sont gratuits en France métropolitaine. Le remboursement est effectué sous 5-7 jours ouvrés après réception et contrôle du colis.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 3 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Puis-je échanger un article contre une autre taille ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Oui, les échanges de taille sont simples et gratuits :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-sync-alt text-primary mt-1 mr-2"></i>
+                                            <span><strong>Échange standard :</strong> Retournez l'article et commandez la nouvelle taille</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-bolt text-primary mt-1 mr-2"></i>
+                                            <span><strong>Échange rapide :</strong> Nous envoyons la nouvelle taille avant réception de l'article retourné (réservé aux clients fidèles)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-store text-primary mt-1 mr-2"></i>
+                                            <span><strong>En boutique :</strong> Échange direct possible dans notre boutique parisienne</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Pour un échange rapide, contactez notre service client avant d'effectuer le retour.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Question 1 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Quels modes de paiement acceptez-vous ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Nous acceptons plusieurs moyens de paiement sécurisés :</p>
+                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fab fa-cc-visa text-blue-600 text-2xl mr-3"></i>
+                                            <span>Carte Visa</span>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fab fa-cc-mastercard text-red-600 text-2xl mr-3"></i>
+                                            <span>Mastercard</span>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fab fa-cc-paypal text-blue-400 text-2xl mr-3"></i>
+                                            <span>PayPal</span>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fab fa-apple-pay text-gray-800 text-2xl mr-3"></i>
+                                            <span>Apple Pay</span>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fab fa-google-pay text-gray-800 text-2xl mr-3"></i>
+                                            <span>Google Pay</span>
+                                        </div>
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                            <i class="fas fa-university text-gray-800 text-2xl mr-3"></i>
+                                            <span>Virement bancaire</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-500">Tous les paiements sont sécurisés par cryptage SSL. Nous ne conservons jamais vos informations bancaires.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 2 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">La TVA est-elle incluse dans les prix ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Oui, tous nos prix affichés sont TTC (Toutes Taxes Comprises) :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-flag text-primary mt-1 mr-2"></i>
+                                            <span><strong>France :</strong> TVA à 20% incluse dans le prix affiché</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-globe-europe text-primary mt-1 mr-2"></i>
+                                            <span><strong>Union Européenne :</strong> TVA française facturée, déductible pour les entreprises</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-plane text-primary mt-1 mr-2"></i>
+                                            <span><strong>Hors UE :</strong> Prix hors taxes, droits de douane à la charge du destinataire</span>
+                                        </li>
+                                    </ul>
+                                    <div class="bg-primary/10 p-4 rounded-lg">
+                                        <p class="text-sm"><strong>Pour les professionnels :</strong> Les entreprises de l'UE peuvent commander hors taxes. Contactez-nous pour obtenir un compte professionnel.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 3 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Puis-je payer en plusieurs fois ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Oui, nous proposons le paiement en plusieurs fois sans frais :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-calendar-alt text-primary mt-1 mr-2"></i>
+                                            <span><strong>2 fois :</strong> Sans frais à partir de 100€ d'achat</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-calendar text-primary mt-1 mr-2"></i>
+                                            <span><strong>3 fois :</strong> Sans frais à partir de 200€ d'achat</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-calendar-week text-primary mt-1 mr-2"></i>
+                                            <span><strong>4 fois :</strong> Sans frais à partir de 300€ d'achat</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Le paiement en plusieurs fois est disponible uniquement pour les cartes bancaires françaises. La première mensualité est prélevée immédiatement.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Question 1 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Comment choisir la bonne taille ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Plusieurs outils pour vous aider :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-ruler text-primary mt-1 mr-2"></i>
+                                            <span><strong>Guide des tailles :</strong> Disponible sur chaque page produit avec tableau détaillé</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-user text-primary mt-1 mr-2"></i>
+                                            <span><strong>Conseils morphologie :</strong> Recommandations selon votre type de silhouette</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-comments text-primary mt-1 mr-2"></i>
+                                            <span><strong>Avis clients :</strong> Lisez les commentaires sur la coupe et le tombé</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-phone text-primary mt-1 mr-2"></i>
+                                            <span><strong>Service conseil :</strong> Appelez-nous pour un conseil personnalisé</span>
+                                        </li>
+                                    </ul>
+                                    <div class="bg-primary/10 p-4 rounded-lg">
+                                        <p class="text-sm"><strong>Astuce :</strong> Pour les vêtements ajustés, nous recommandons de prendre une taille au-dessus. Tous nos produits peuvent être échangés gratuitement.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 2 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Les couleurs des photos correspondent-elles à la réalité ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Nous faisons de notre mieux pour représenter fidèlement nos produits :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-camera text-primary mt-1 mr-2"></i>
+                                            <span><strong>Photographie professionnelle :</strong> Prises sous lumière naturelle</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-palette text-primary mt-1 mr-2"></i>
+                                            <span><strong>Étalonnage des couleurs :</strong> Écrans calibrés pour plus de précision</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-exclamation-triangle text-primary mt-1 mr-2"></i>
+                                            <span><strong>Variations possibles :</strong> Les écrans peuvent afficher différemment</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-swatchbook text-primary mt-1 mr-2"></i>
+                                            <span><strong>Échantillons réels :</strong> Description textuelle détaillée des couleurs</span>
+                                        </li>
+                                    </ul>
+                                    <p class="text-sm text-gray-500">Si la couleur ne vous convient pas, vous pouvez retourner l'article gratuitement sous 30 jours.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 3 -->
+                        <div class="faq-item bg-white rounded-xl shadow-sm">
+                            <div class="faq-question flex justify-between items-center px-6">
+                                <h3 class="text-lg font-semibold">Les vêtements sont-ils pré-lavés ?</h3>
+                                <i class="fas fa-chevron-down faq-icon text-primary"></i>
+                            </div>
+                            <div class="faq-answer px-6">
+                                <div class="pb-6 text-gray-600">
+                                    <p class="mb-3">Notre processus de fabrication :</p>
+                                    <ul class="space-y-2 mb-4">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-tshirt text-primary mt-1 mr-2"></i>
+                                            <span><strong>Pré-rétrécissement :</strong> La plupart de nos cotons sont pré-lavés pour limiter le rétrécissement</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-info-circle text-primary mt-1 mr-2"></i>
+                                            <span><strong>Information produit :</strong> Les instructions d'entretien sont indiquées sur chaque étiquette</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-tint text-primary mt-1 mr-2"></i>
+                                            <span><strong>Conseils lavage :</strong> Nous recommandons généralement le lavage à 30°</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-leaf text-primary mt-1 mr-2"></i>
+                                            <span><strong>Matières naturelles :</strong> Les fibres naturelles peuvent légèrement rétrécir au premier lavage</span>
+                                        </li>
+                                    </ul>
+                                    <div class="bg-primary/10 p-4 rounded-lg">
+                                        <p class="text-sm"><strong>Recommandation :</strong> Pour les articles délicats comme la laine ou la soie, préférez le nettoyage à sec ou le lavage à la main.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                
+                
+                
+                <!-- Contact Section -->
+                <div class="mt-16 fade-in">
+                    <div class="bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl p-8 text-center">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">Vous n'avez pas trouvé de réponse ?</h2>
+                        <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Notre équipe de service client est à votre disposition pour répondre à toutes vos questions.</p>
+                        <div class="flex flex-col md:flex-row justify-center gap-6">
+                            <a href="index.html#contact" class="btn-primary px-8 py-3 rounded-full font-medium inline-flex items-center justify-center">
+                                <i class="fas fa-envelope mr-2"></i> Nous contacter
+                            </a>
+                            <a href="tel:+33123456789" class="border border-primary text-primary px-8 py-3 rounded-full font-medium hover:bg-primary hover:text-white transition-colors inline-flex items-center justify-center">
+                                <i class="fas fa-phone mr-2"></i> 01 23 45 67 89
+                            </a>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-6">Lundi au vendredi : 9h-19h | Samedi : 10h-18h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <a href="index.html" class="brand text-2xl font-bold text-white">Élégance<span class="text-secondary">Parisienne</span></a>
+                    <p class="text-gray-400 mt-2">L'élégance à la parisienne depuis 2010</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 text-center md:text-left">
+                    <div>
+                        <h4 class="font-bold mb-2">Support</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="faq.html" class="hover:text-white transition-colors">FAQ</a></li>
+                            <li><a href="index.html#contact" class="hover:text-white transition-colors">Contact</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Service client</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Guide des tailles</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Informations</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="#" class="hover:text-white transition-colors">Livraison</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Retours</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Paiement sécurisé</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Mentions légales</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Boutique</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li><a href="index.html" class="hover:text-white transition-colors">Accueil</a></li>
+                            <li><a href="collections.html" class="hover:text-white transition-colors">Collections</a></li>
+                            <li><a href="index.html#nouveautes" class="hover:text-white transition-colors">Nouveautés</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Boutique Paris</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Élégance Parisienne. Tous droits réservés. | Site créé avec passion</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // FAQ Category Filtering
+        const categoryButtons = document.querySelectorAll('.faq-category-btn');
+        const faqSections = document.querySelectorAll('[data-category]');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active', 'bg-primary', 'text-white'));
+                categoryButtons.forEach(btn => btn.classList.add('bg-white', 'text-gray-700'));
+                
+                // Add active class to clicked button
+                button.classList.remove('bg-white', 'text-gray-700');
+                button.classList.add('active', 'bg-primary', 'text-white');
+                
+                const category = button.getAttribute('data-category');
+                
+                // Show/hide sections based on category
+                faqSections.forEach(section => {
+                    if (category === 'all' || section.getAttribute('data-category') === category) {
+                        section.style.display = 'block';
+                        
+                        // Add fade-in animation
+                        section.classList.remove('visible');
+                        setTimeout(() => {
+                            section.classList.add('visible');
+                        }, 100);
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+                
+                // Scroll to first visible section
+                if (category !== 'all') {
+                    const firstVisible = document.querySelector(`[data-category="${category}"]`);
+                    if (firstVisible) {
+                        window.scrollTo({
+                            top: firstVisible.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Set first category as active on page load
+        categoryButtons[0].classList.remove('bg-white', 'text-gray-700');
+        categoryButtons[0].classList.add('active', 'bg-primary', 'text-white');
+        
+        // FAQ Search Functionality
+        const searchInput = document.querySelector('.search-box input');
+        const searchButton = document.querySelector('.search-box button');
+        
+        function searchFAQ() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                // Show all items
+                faqItems.forEach(item => {
+                    item.style.display = 'flex';
+                    item.parentElement.style.display = 'block';
+                });
+                return;
+            }
+            
+            let foundResults = false;
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question h3').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                    item.parentElement.style.display = 'block';
+                    
+                    // Open the item to show answer
+                    item.classList.add('active');
+                    foundResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Show message if no results
+            const sections = document.querySelectorAll('[data-category]');
+            sections.forEach(section => {
+                const visibleItems = section.querySelectorAll('.faq-item[style*="display: flex"]');
+                if (visibleItems.length === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+            
+            if (!foundResults) {
+                // Create and show no results message
+                let noResultsMsg = document.querySelector('.no-results-message');
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.className = 'no-results-message text-center py-8 fade-in';
+                    noResultsMsg.innerHTML = `
+                        <div class="bg-white rounded-xl p-8 shadow-sm max-w-2xl mx-auto">
+                            <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Aucun résultat trouvé</h3>
+                            <p class="text-gray-600 mb-4">Nous n'avons pas trouvé de réponse correspondant à votre recherche.</p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button class="btn-primary px-6 py-2 rounded-full font-medium" id="showAllFAQ">
+                                    Voir toutes les questions
+                                </button>
+                                <a href="contact.html" class="border border-primary text-primary px-6 py-2 rounded-full font-medium hover:bg-primary hover:text-white transition-colors">
+                                    Nous contacter
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    
+                    const faqContainer = document.querySelector('.max-w-4xl');
+                    faqContainer.appendChild(noResultsMsg);
+                    
+                    // Add event listener to show all button
+                    document.getElementById('showAllFAQ').addEventListener('click', () => {
+                        searchInput.value = '';
+                        searchFAQ();
+                        noResultsMsg.remove();
+                    });
+                }
+            } else {
+                // Remove no results message if exists
+                const noResultsMsg = document.querySelector('.no-results-message');
+                if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+            }
+        }
+        
+        searchButton.addEventListener('click', searchFAQ);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchFAQ();
+            }
+        });
+        
+        // Open specific FAQ based on URL hash
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                // Try to find and open the FAQ item
+                const targetItem = document.getElementById(hash);
+                if (targetItem && targetItem.classList.contains('faq-item')) {
+                    // Activate the right category first
+                    const category = targetItem.closest('[data-category]').getAttribute('data-category');
+                    const categoryButton = document.querySelector(`.faq-category-btn[data-category="${category}"]`);
+                    if (categoryButton) {
+                        categoryButton.click();
+                    }
+                    
+                    // Open the FAQ item
+                    setTimeout(() => {
+                        targetItem.classList.add('active');
+                        targetItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                }
+            }
+        });
+        
+        // Add IDs to FAQ items for direct linking
+        faqItems.forEach((item, index) => {
+            const questionText = item.querySelector('.faq-question h3').textContent;
+            const id = 'faq-' + questionText.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').substring(0, 50);
+            item.id = id;
+        });
+    </script>
+</body>
+</html>
